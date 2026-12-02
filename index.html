@@ -18,14 +18,16 @@
 
         <!-- Reconocimiento del marcador Hiro -->
         <a-marker preset="hiro">
-
-        <!-- Creación de una esfera rosa con tamaño aumentado -->
-        <a-sphere position="0 0.5 0"
-                rotation="0 45 0"
-                radius="0.5"
-                color="#E91E63"
-                scale="2 2 2">
-        </a-sphere>
+        <!-- Creación de un cubo rosa con animación -->
+        <a-box position="0 0.5 0"
+            rotation="0 45 0"
+            color="#E91E63"
+            animation="property: rotation;
+                        to: 0 405 0;
+                        dur: 4000;
+                        loop: true;
+                        easing: linear">
+        </a-box>
 
         </a-marker>
 
