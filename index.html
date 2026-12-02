@@ -13,28 +13,38 @@
 
 <body style="margin:0; overflow:hidden;">
 
-    <!-- Escena de realidad aumentada utilizando la cámara -->
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+<!-- Escena de realidad aumentada -->
+<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
 
-        <!-- Reconocimiento del marcador Hiro -->
-        <a-marker preset="hiro">
-        <!-- Creación de un cubo rosa con animación -->
-        <a-box position="0 0.5 0"
-            rotation="0 45 0"
-            color="#E91E63"
-            animation="property: rotation;
-                        to: 0 405 0;
-                        dur: 4000;
-                        loop: true;
-                        easing: linear">
-        </a-box>
+    <!-- Carga del modelo tridimensional -->
+    <a-assets>
+        <a-asset-item id="miModelo" src="modelo.glb">
+        </a-asset-item>
+    </a-assets>
 
-        </a-marker>
+    <!-- Reconocimiento del marcador Hiro -->
+    <a-marker preset="hiro">
 
-        <!-- Configuración de la cámara -->
-        <a-entity camera></a-entity>
+        <!-- Visualización del modelo del pez -->
+        <a-entity gltf-model="#miModelo"
+                  scale="0.5 0.5 0.5"
+                  position="0 0 0">
+        </a-entity>
 
-    </a-scene>
+        <!-- Texto flotante sobre el modelo -->
+        <a-text value="¡Mi primera AR!"
+                align="center"
+                color="#FFFFFF"
+                position="0 1.5 0"
+                scale="2 2 2">
+        </a-text>
+
+    </a-marker>
+
+    <!-- Configuración de la cámara -->
+    <a-entity camera></a-entity>
+
+</a-scene>
 
 </body>
 </html>
