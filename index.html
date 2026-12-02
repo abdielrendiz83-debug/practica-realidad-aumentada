@@ -25,23 +25,37 @@
     <!-- Reconocimiento del marcador Hiro -->
     <a-marker preset="hiro">
 
-<!-- Visualización del modelo del pez -->
-<a-entity gltf-model="#miModelo"
-          scale="0.002 0.002 0.002"
-          position="0 0 0"
-          rotation="0 90 0">
-</a-entity>
+        <!-- Visualización del modelo del pez con escala reducida -->
+        <a-entity gltf-model="#miModelo"
+                scale="0.003 0.003 0.003"
+                position="0 0 0">
+        </a-entity>
 
-<!-- Texto flotante sobre el modelo -->
-<a-text value="Mi primera AR!"
-        align="center"
-        color="#FFFFFF"
-        position="0 0.8 0"
-        rotation="-90 0 0"
-        scale="1 1 1">
-</a-text>
+    <!-- Texto flotante sobre el modelo -->
+    <a-text value="¡Mi primera AR!"
+            align="center"
+            color="#FFFFFF"
+            position="0 0.8 0"
+            scale="1 1 1">
+    </a-text>
 
     </a-marker>
+
+    <!-- Segundo marcador: Kanji -->
+<a-marker preset="kanji">
+
+    <!-- Creación de un cubo azul con animación -->
+    <a-box position="0 0.5 0"
+           rotation="0 45 0"
+           color="#2196F3"
+           animation="property: rotation;
+                      to: 0 405 0;
+                      dur: 4000;
+                      loop: true;
+                      easing: linear">
+    </a-box>
+
+</a-marker>
 
     <!-- Configuración de la cámara -->
     <a-entity camera></a-entity>
