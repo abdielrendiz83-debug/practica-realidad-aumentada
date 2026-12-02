@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <!-- Biblioteca para crear escenas tridimensionales -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <!-- Biblioteca para implementar realidad aumentada -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+    <!-- Escena de realidad aumentada utilizando la cámara -->
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+
+        <!-- Reconocimiento del marcador Hiro -->
+        <a-marker preset="hiro">
+
+            <!-- Creación de un cubo verde tridimensional -->
+            <a-box position="0 0.5 0"
+                   rotation="0 45 0"
+                   color="#4CAF50">
+            </a-box>
+
+        </a-marker>
+
+        <!-- Configuración de la cámara -->
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+</body>
+</html>
